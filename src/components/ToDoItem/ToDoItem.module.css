@@ -1,0 +1,38 @@
+.item {
+  list-style-type: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid black;
+  margin-top: 5px;
+  padding-top: 5px;
+  min-width: 400px;
+}
+
+.name {
+  width: 100%;
+}
+
+.done {
+  text-decoration: line-through;
+  width: 100%;
+}
+
+.form {
+  display: flex;
+  gap: 12px;
+}
+.input {
+  min-width: 340px;
+  border: 1px solid currentColor;
+  padding: 4px;
+  border-radius: 4px;
+}
+.button {
+  border: 0px;
+  background-color: transparent;
+  cursor: pointer;
+}
+.moveButton {
+  display: block;
+}
