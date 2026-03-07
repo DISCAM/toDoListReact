@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "../Button/Button";
-import styles from "./TodoItem.module.css";
+import styles from "./ToDoItem.module.css";
 
 export const TodoItem = ({
   id,
