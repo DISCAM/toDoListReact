@@ -13,6 +13,15 @@ function App() {
     { name: "zadanie 3 const", done: false, order: 3, id: 2 },
   ]);
 
+  const cwiczenia = [
+    "cwiczenie 1",
+    "cwiczenie 2",
+    "cwiczenie 3",
+    "aaaa",
+    "bbbb",
+    "zzzz",
+  ];
+
   const addItem = (newTodoName) => {
     setTodos((prev) => {
       const nextId =
@@ -98,10 +107,10 @@ function App() {
 
   return (
     <>
-      <Cw />
       <div className={styles.container}>
+        <Cw items={cwiczenia} />
         <header className={styles.header}>
-          <div>
+          <div style={{ marginTop: "20px" }}>
             <h1>Do zrobienia</h1>
             <h2>{getSubHeading(todos.length)}</h2>
           </div>

@@ -1,13 +1,27 @@
 import styles from "./Cw.module.css";
+import { useState } from "react";
 
-export const Cw = () => {
+export const Cw = ({ items }) => {
   const currentDate = new Date();
   const hours = currentDate.getHours();
   const minutes = currentDate.getMinutes();
+  const seconds = currentDate.getSeconds();
+  const milliseconds = currentDate.getMilliseconds();
+
+  const [showCw, setShowCw] = useState(false);
+
+  const showTest = () => {
+    setShowCw((prev) => !prev);
+  };
 
   const timer = (
-    <div>
-      {hours.toString().padStart(2, "0")}:{minutes.toString().padStart(2, "0")}
+    <div style={{ textAlign: "center", fontSize: "45px" }}>
+      <br />
+      <br />
+      {hours.toString().padStart(2, "0")}:{minutes.toString().padStart(2, "0")}:
+      {seconds.toString().padStart(2, "0")}:{milliseconds.toString()}
+      <br />
+      <br />
     </div>
   );
 
@@ -51,29 +65,32 @@ export const Cw = () => {
     </div>
   );
 
-  const todos = [
-    { id: 1, order: 1 },
-    { id: 2, order: 1 },
-    { id: 3, order: 1 },
-  ];
-
-  todos.sort((a, b) => a.order - b.order);
-
   return (
     <>
-      <div className={styles.cwStyle}>
-        godzina {timer2}
-        {day}, {numberOfDay} {monthName} {currentDate.getFullYear()}, godzina
-        {timer}
-      </div>
-      <div>
-        Sortowanie
-        {todos.map((x) => (
-          <div key={x.id}>
-            id: {x.id}, order: {x.order}
+      <button
+        onClick={showTest}
+        style={{ backgroundColor: "Transparent", padding: "5px" }}
+      >
+        {showCw ? "Ukryj" : "Pokaż"}
+      </button>
+      {showCw && (
+        <div>
+          <div className={styles.cwStyle}>
+            godzina {timer2}
+            {day}, {numberOfDay} {monthName} {currentDate.getFullYear()},
           </div>
-        ))}
-      </div>
+          <div style={{ marginTop: "-40px" }}>{timer}</div>
+          <div>
+            <ul>
+              {[...items]
+                .sort((a, b) => a.localeCompare(b))
+                .map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+            </ul>
+          </div>
+        </div>
+      )}
     </>
   );
 };
